@@ -1,3 +1,5 @@
+`default_nettype none
+
 module register_file
     import rv32i_pkg::*;
     (
@@ -35,3 +37,5 @@ module register_file
     end
 
 endmodule
+
+`default_nettype wire

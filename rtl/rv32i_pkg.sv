@@ -1,3 +1,5 @@
+`default_nettype none
+
 package rv32i_pkg;
 
     typedef enum logic [3:0] {
@@ -88,3 +90,5 @@ package rv32i_pkg;
     /* verilator lint_on UNUSEDPARAM */
 
 endpackage
+
+`default_nettype wire
