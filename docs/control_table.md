@@ -158,10 +158,12 @@ Notes:
   otherwise execute as a normal shift — the illegal check is the only thing that rejects it.
 - **OP:** `tb_alu_control` skips the reserved R-type funct7/funct3 combinations as don't-care
   for `alu_op`; with `illegal` they're now caught, and `reg_we` must not write the garbage result.
-- **Open (Ben):** the funct7 checks need inst[31:25], and the SYSTEM check needs inst[31:7].
-  Decide which module computes `illegal` and how the enables get forced to 0 for an illegal OP
-  instruction — `main_decoder` sets `reg_we = 1` for opcode OP before it knows whether funct7 is
-  valid.
+- **Where it's computed:** `main_decoder` takes the whole instruction (`inst[31:0]`, like
+  `imm_gen`) and computes `illegal` itself, arm by arm. It also forces its own enables to 0 when
+  `illegal` is set (`reg_we`, `mem_we`, `branch`, `jalr` — the ones a valid opcode would otherwise
+  assert), so its outputs are safe by construction and nothing downstream needs to gate them.
+  `alu_control` is unchanged: for an illegal OP encoding its `alu_op` is don't-care, because
+  `reg_we = 0`.
 
 ## Trace 1: `add x3, x1, x2` then `addi x3, x3, -5`
 
