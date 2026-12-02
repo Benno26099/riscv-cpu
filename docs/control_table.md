@@ -68,49 +68,49 @@ ALU control is almost pure wiring:
 
 ## Control signals
 
-| Instr  | Type | opcode  | funct3 | funct7 / imm[11:5] | reg_we | sel_a | sel_b | imm_sel | alu_type | alu_op | wb_sel | mem_we | branch | jal | jalr | halt |
-|--------|------|---------|--------|--------------------|--------|-------|-------|---------|----------|--------|--------|--------|--------|-----|------|------|
-| add    | R    | 0110011 |   000  | 0000000            | 1      | RS1   | RS2   | x       | R        | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| sub    | R    | 0110011 |   000  | 0100000            | 1      | RS1   | RS2   | x       | R        | SUB    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| sll    | R    | 0110011 |   001  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLL    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| slt    | R    | 0110011 |   010  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLT    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| sltu   | R    | 0110011 |   011  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLTU   | ALU    | 0      | 0      | 0   | 0    | 0    |
-| xor    | R    | 0110011 |   100  | 0000000            | 1      | RS1   | RS2   | x       | R        | XOR    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| srl    | R    | 0110011 |   101  | 0000000            | 1      | RS1   | RS2   | x       | R        | SRL    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| sra    | R    | 0110011 |   101  | 0100000            | 1      | RS1   | RS2   | x       | R        | SRA    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| or     | R    | 0110011 |   110  | 0000000            | 1      | RS1   | RS2   | x       | R        | OR     | ALU    | 0      | 0      | 0   | 0    | 0    |
-| and    | R    | 0110011 |   111  | 0000000            | 1      | RS1   | RS2   | x       | R        | AND    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| addi   | I    | 0010011 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | I        | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| slti   | I    | 0010011 |   010  | imm (x)            | 1      | RS1   | IMM   | I       | I        | SLT    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| sltiu  | I    | 0010011 |   011  | imm (x)            | 1      | RS1   | IMM   | I       | I        | SLTU   | ALU    | 0      | 0      | 0   | 0    | 0    |
-| xori   | I    | 0010011 |   100  | imm (x)            | 1      | RS1   | IMM   | I       | I        | XOR    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| ori    | I    | 0010011 |   110  | imm (x)            | 1      | RS1   | IMM   | I       | I        | OR     | ALU    | 0      | 0      | 0   | 0    | 0    |
-| andi   | I    | 0010011 |   111  | imm (x)            | 1      | RS1   | IMM   | I       | I        | AND    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| slli   | I    | 0010011 |   001  | 0000000            | 1      | RS1   | IMM   | I       | I        | SLL    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| srli   | I    | 0010011 |   101  | 0000000            | 1      | RS1   | IMM   | I       | I        | SRL    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| srai   | I    | 0010011 |   101  | 0100000            | 1      | RS1   | IMM   | I       | I        | SRA    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| beq    | B    | 1100011 |   000  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| bne    | B    | 1100011 |   001  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| blt    | B    | 1100011 |   100  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| bge    | B    | 1100011 |   101  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| bltu   | B    | 1100011 |   110  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| bgeu   | B    | 1100011 |   111  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    |
-| lb     | I    | 0000011 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    |
-| lh     | I    | 0000011 |   001  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    |
-| lw     | I    | 0000011 |   010  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    |
-| lbu    | I    | 0000011 |   100  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    |
-| lhu    | I    | 0000011 |   101  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    |
-| sb     | S    | 0100011 |   000  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    |
-| sh     | S    | 0100011 |   001  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    |
-| sw     | S    | 0100011 |   010  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    |
-| lui    | U    | 0110111 |   x    | imm (x)            | 1      | ZERO  | IMM   | U       | ADD      | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| auipc  | U    | 0010111 |   x    | imm (x)            | 1      | PC    | IMM   | U       | ADD      | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    |
-| jal    | J    | 1101111 |   x    | imm (x)            | 1      | x     | x     | J       | x        | x      | PC4    | 0      | 0      | 1   | 0    | 0    |
-| jalr   | I    | 1100111 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | PC4    | 0      | 0      | 0   | 1    | 0    |
-| fence  | I    | 0001111 |   000  | x                  | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 0    |
-| ecall  | I    | 1110011 |   000  | 0000000            | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 1    |
-| ebreak | I    | 1110011 |   000  | 0000000            | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 1    |
-| *other*| —    | any     |   x    | x                  | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 0    |
+| Instr  | Type | opcode  | funct3 | funct7 / imm[11:5] | reg_we | sel_a | sel_b | imm_sel | alu_type | alu_op | wb_sel | mem_we | branch | jal | jalr | halt | illegal |
+|--------|------|---------|--------|--------------------|--------|-------|-------|---------|----------|--------|--------|--------|--------|-----|------|------|---------|
+| add    | R    | 0110011 |   000  | 0000000            | 1      | RS1   | RS2   | x       | R        | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| sub    | R    | 0110011 |   000  | 0100000            | 1      | RS1   | RS2   | x       | R        | SUB    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| sll    | R    | 0110011 |   001  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLL    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| slt    | R    | 0110011 |   010  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLT    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| sltu   | R    | 0110011 |   011  | 0000000            | 1      | RS1   | RS2   | x       | R        | SLTU   | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| xor    | R    | 0110011 |   100  | 0000000            | 1      | RS1   | RS2   | x       | R        | XOR    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| srl    | R    | 0110011 |   101  | 0000000            | 1      | RS1   | RS2   | x       | R        | SRL    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| sra    | R    | 0110011 |   101  | 0100000            | 1      | RS1   | RS2   | x       | R        | SRA    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| or     | R    | 0110011 |   110  | 0000000            | 1      | RS1   | RS2   | x       | R        | OR     | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| and    | R    | 0110011 |   111  | 0000000            | 1      | RS1   | RS2   | x       | R        | AND    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| addi   | I    | 0010011 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | I        | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| slti   | I    | 0010011 |   010  | imm (x)            | 1      | RS1   | IMM   | I       | I        | SLT    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| sltiu  | I    | 0010011 |   011  | imm (x)            | 1      | RS1   | IMM   | I       | I        | SLTU   | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| xori   | I    | 0010011 |   100  | imm (x)            | 1      | RS1   | IMM   | I       | I        | XOR    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| ori    | I    | 0010011 |   110  | imm (x)            | 1      | RS1   | IMM   | I       | I        | OR     | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| andi   | I    | 0010011 |   111  | imm (x)            | 1      | RS1   | IMM   | I       | I        | AND    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| slli   | I    | 0010011 |   001  | 0000000            | 1      | RS1   | IMM   | I       | I        | SLL    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| srli   | I    | 0010011 |   101  | 0000000            | 1      | RS1   | IMM   | I       | I        | SRL    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| srai   | I    | 0010011 |   101  | 0100000            | 1      | RS1   | IMM   | I       | I        | SRA    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| beq    | B    | 1100011 |   000  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| bne    | B    | 1100011 |   001  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| blt    | B    | 1100011 |   100  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| bge    | B    | 1100011 |   101  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| bltu   | B    | 1100011 |   110  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| bgeu   | B    | 1100011 |   111  | imm (x)            | 0      | x     | x     | B       | x        | x      | x      | 0      | 1      | 0   | 0    | 0    | 0       |
+| lb     | I    | 0000011 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    | 0       |
+| lh     | I    | 0000011 |   001  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    | 0       |
+| lw     | I    | 0000011 |   010  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    | 0       |
+| lbu    | I    | 0000011 |   100  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    | 0       |
+| lhu    | I    | 0000011 |   101  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | LOAD   | 0      | 0      | 0   | 0    | 0    | 0       |
+| sb     | S    | 0100011 |   000  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    | 0       |
+| sh     | S    | 0100011 |   001  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    | 0       |
+| sw     | S    | 0100011 |   010  | imm (x)            | 0      | RS1   | IMM   | S       | ADD      | ADD    | x      | 1      | 0      | 0   | 0    | 0    | 0       |
+| lui    | U    | 0110111 |   x    | imm (x)            | 1      | ZERO  | IMM   | U       | ADD      | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| auipc  | U    | 0010111 |   x    | imm (x)            | 1      | PC    | IMM   | U       | ADD      | ADD    | ALU    | 0      | 0      | 0   | 0    | 0    | 0       |
+| jal    | J    | 1101111 |   x    | imm (x)            | 1      | x     | x     | J       | x        | x      | PC4    | 0      | 0      | 1   | 0    | 0    | 0       |
+| jalr   | I    | 1100111 |   000  | imm (x)            | 1      | RS1   | IMM   | I       | ADD      | ADD    | PC4    | 0      | 0      | 0   | 1    | 0    | 0       |
+| fence  | I    | 0001111 |   000  | x                  | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 0    | 0       |
+| ecall  | I    | 1110011 |   000  | 0000000            | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 1    | 0       |
+| ebreak | I    | 1110011 |   000  | 0000000            | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 1    | 0       |
+| *illegal*| —  | any     |   x    | x                  | 0      | x     | x     | x       | x        | x      | x      | 0      | 0      | 0   | 0    | 0    | 1       |
 
 Notes on the new rows:
 - **Two different jump targets.** `jal` uses the branch-target adder (PC + J-imm) and leaves the ALU
@@ -121,11 +121,47 @@ Notes on the new rows:
   program order. All write enables are 0; next PC is PC + 4.
 - **ecall vs ebreak** differ only in inst[20] (imm = 0 vs 1). Both raise `halt` here — see the
   end-of-test convention in `CLAUDE.md`. `halt` is a new decoder output that goes to the
-  testbench (top-level port), not into the datapath.
-- **Unknown opcodes (`other`)** must decode with every write/jump/halt signal at 0. That makes an
-  illegal instruction behave as a NOP instead of corrupting registers or memory. In RTL this is the
-  `default:` branch of the decoder's `case` — set safe defaults *before* the `case` so nothing can
-  be left unassigned (which would also infer latches).
+  testbench (top-level port), not into the datapath. `halt` is raised **only for the exact
+  ecall/ebreak encodings** (see below), so CSR instructions and other SYSTEM encodings never halt.
+- **Illegal instructions** (row `illegal`; full list in the next section) decode with every
+  write/jump/halt signal at 0 — a NOP, so they can't corrupt registers or memory — **and** raise
+  `illegal`, a top-level port next to `halt`. The testbench treats `illegal` as an immediate FAIL
+  and prints the PC. `halt` and `illegal` are never both 1. In RTL, set the safe defaults
+  *before* the `case` so nothing can be left unassigned (which would also infer latches).
+
+## Illegal encodings
+
+Option B: every encoding that is not a valid RV32I instruction raises `illegal`, including
+reserved funct3/funct7 values inside a valid opcode. This is what the spec requires a full
+implementation to trap on; here it's a flag to the testbench instead of a trap (no Zicsr yet).
+
+| Opcode | Legal when | Illegal examples |
+|---|---|---|
+| any other opcode | never | `0x00000000` (spec-defined illegal), compressed (`inst[1:0] ≠ 11`), M/A/F extensions' opcodes |
+| LUI, AUIPC, JAL | always (no funct fields) | — |
+| JALR | funct3 = 000 | funct3 ≠ 000 |
+| BRANCH | funct3 ∈ {000, 001, 100, 101, 110, 111} | funct3 = 010, 011 |
+| LOAD | funct3 ∈ {000, 001, 010, 100, 101} | funct3 = 011 (`ld`, RV64), 110 (`lwu`, RV64), 111 |
+| STORE | funct3 ∈ {000, 001, 010} | funct3 = 011 (`sd`, RV64), 1xx |
+| OP-IMM, funct3 = 001 (slli) | inst[31:25] = 0000000 | any upper bit set — on RV32, inst[25] = 1 means shamt ≥ 32 |
+| OP-IMM, funct3 = 101 (srli/srai) | inst[31:25] ∈ {0000000, 0100000} | anything else (incl. inst[25] = 1) |
+| OP-IMM, other funct3 | always (inst[31:25] are immediate bits) | — |
+| OP | inst[31:25] = 0000000, or 0100000 with funct3 ∈ {000, 101} | 0100000 with other funct3; 0000001 (M extension: `mul`, `div`, …) |
+| MISC-MEM | funct3 = 000 (`fence`) | funct3 = 001 (`fence.i`, Zifencei — not in RV32I), others |
+| SYSTEM | inst[31:7] = 0 (`ecall`, 0x00000073) or inst[31:7] = only bit 20 set (`ebreak`, 0x00100073) | CSR instructions (funct3 ≠ 000), `mret` (0x30200073), `wfi` (0x10500073), ecall/ebreak with rd or rs1 ≠ 0 |
+
+Notes:
+- **fence:** rd, rs1 and the fm/pred/succ fields are *not* checked. The spec says base
+  implementations shall ignore them (they're reserved for finer-grained fences later), so a fence
+  with non-zero fields is still a legal fence.
+- **OP-IMM shifts:** `alu_control` only looks at inst[30], so a bad slli/srli/srai encoding would
+  otherwise execute as a normal shift — the illegal check is the only thing that rejects it.
+- **OP:** `tb_alu_control` skips the reserved R-type funct7/funct3 combinations as don't-care
+  for `alu_op`; with `illegal` they're now caught, and `reg_we` must not write the garbage result.
+- **Open (Ben):** the funct7 checks need inst[31:25], and the SYSTEM check needs inst[31:7].
+  Decide which module computes `illegal` and how the enables get forced to 0 for an illegal OP
+  instruction — `main_decoder` sets `reg_we = 1` for opcode OP before it knows whether funct7 is
+  valid.
 
 ## Trace 1: `add x3, x1, x2` then `addi x3, x3, -5`
 
