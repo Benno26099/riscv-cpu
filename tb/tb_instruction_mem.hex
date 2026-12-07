@@ -1,0 +1,11 @@
+// Test image for tb_instruction_mem.sv: one word per line, @ sets the word index.
+00500093
+00a00113
+002081b3
+40208233
+@010
+deadbeef
+@7ff
+12345678
+@fff
+cafef00d

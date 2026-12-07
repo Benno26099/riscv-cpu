@@ -3,9 +3,10 @@
 module lsu
     import rv32i_pkg::*;
     #(
-        parameter  int DMEM_BYTES = 16384,
-        localparam int NUM_WORDS  = DMEM_BYTES / 4,
-        localparam int ADDR_W     = $clog2(NUM_WORDS)
+        parameter  int    DMEM_BYTES = 16384,
+        parameter  string INIT_FILE  = "",
+        localparam int    NUM_WORDS  = DMEM_BYTES / 4,
+        localparam int    ADDR_W     = $clog2(NUM_WORDS)
     ) (
         input logic clk,
         input logic [ADDR_W-1:0] word_addr,
@@ -18,6 +19,21 @@ module lsu
     );
 
     logic [31:0] mem [NUM_WORDS];
+
+    initial begin
+`ifdef SYNTHESIS
+        if (INIT_FILE != "")
+            $readmemh(INIT_FILE, mem);
+`else
+        string file = INIT_FILE;
+        void'($value$plusargs("DMEM=%s", file));    // +DMEM=<path> overrides INIT_FILE
+        foreach (mem[i])
+            mem[i] = 32'h0000_0000;
+        if (file != "")
+            $readmemh(file, mem);
+`endif
+    end
+
     logic [3:0] be_base;
     logic [3:0] byte_en;
 

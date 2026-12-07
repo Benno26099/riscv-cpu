@@ -12,6 +12,7 @@ build/
 *.o
 *.elf
 *.hex
+!tb/*.hex
 *.bin
 *.map
 *.dump
