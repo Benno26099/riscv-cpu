@@ -85,7 +85,7 @@ endif
 # $value$plusargs and $readmemh them into instruction / data memory.
 SIM_PLUSARGS := +IMEM=$(SW_OUT)/imem.hex +DMEM=$(SW_OUT)/dmem.hex
 
-.PHONY: help lint test-all sw sim clean check-prog
+.PHONY: help lint test-all sw sim sim-all build-top clean check-prog
 
 help:
 	@echo "make lint                 strict lint of every module in rtl/ (each as its own top)"
@@ -93,6 +93,7 @@ help:
 	@echo "make test-all             run every tb/tb_*.sv, report pass/fail summary"
 	@echo "make sw   PROG=<file>     compile a .S/.c program -> elf, dump, imem.hex, dmem.hex"
 	@echo "make sim  PROG=<file>     sw + run tb/tb_top.sv with +IMEM=/+DMEM= plusargs"
+	@echo "make sim-all              run every sw/tests/test_*.S / test_*.c on the core"
 	@echo "make clean"
 	@echo "Options: WAVES=1 (FST tracing), PLUSARGS='+foo=1' (extra plusargs to sim)"
 	@echo "Modules found: $(MODULES)"
@@ -148,6 +149,26 @@ sw: check-prog
 # --- Full-core simulation (needs tb/tb_top.sv)
 sim: sw
 	@$(MAKE) --no-print-directory test-top PLUSARGS="$(SIM_PLUSARGS) $(PLUSARGS)"
+
+# Directed programs: every sw/tests/test_*.S and test_*.c, against one build of tb_top.
+TOP_BIN  := $(OBJ_ROOT)/obj_top/Vtb_top
+SIM_TESTS := $(sort $(wildcard $(SW_DIR)/tests/test_*.S $(SW_DIR)/tests/test_*.c))
+
+build-top: | $(BUILD)
+	@mkdir -p $(OBJ_ROOT)/obj_top
+	$(VERILATOR) $(VSIM_FLAGS) $(PKG) $(TB_DIR)/tb_top.sv --top-module tb_top \
+	  -Mdir $(OBJ_ROOT)/obj_top -o Vtb_top
+
+sim-all: build-top
+	@fail=""; \
+	for p in $(SIM_TESTS); do \
+	  n=$${p##*/}; n=$${n%.*}; log=$(BUILD)/sim-$$n.log; \
+	  if $(MAKE) --no-print-directory sw PROG=$$p > $$log 2>&1 && \
+	     $(TOP_BIN) +IMEM=$(BUILD)/sw/$$n/imem.hex +DMEM=$(BUILD)/sw/$$n/dmem.hex $(PLUSARGS) >> $$log 2>&1; \
+	  then echo "PASS  $$n  ($$(grep -o 'after [0-9]* cycles' $$log))"; \
+	  else echo "FAIL  $$n  $$(grep -m1 -o 'FAIL:.*' $$log)  (see $$log)"; fail="$$fail $$n"; fi; \
+	done; \
+	test -z "$$fail"
 
 clean:
 	rm -rf $(BUILD) $(OBJ_ROOT)
