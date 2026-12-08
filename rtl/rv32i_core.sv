@@ -1,5 +1,3 @@
-`default_nettype none
-
 module rv32i_core
     import rv32i_pkg::*;
     #(
@@ -179,5 +177,3 @@ module rv32i_core
 
 
 endmodule
-
-`default_nettype wire

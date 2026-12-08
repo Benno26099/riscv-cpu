@@ -1,5 +1,3 @@
-`default_nettype none
-
 module load_extend
     import rv32i_pkg::*;
     (
@@ -35,5 +33,3 @@ module load_extend
     end
 
 endmodule
-
-`default_nettype wire

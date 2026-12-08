@@ -1,5 +1,3 @@
-`default_nettype none
-
 module lsu
     import rv32i_pkg::*;
     #(
@@ -73,5 +71,3 @@ module lsu
     assign lsu_data = mem[word_addr];
 
 endmodule
-
-`default_nettype wire

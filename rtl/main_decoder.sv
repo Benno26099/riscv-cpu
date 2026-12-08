@@ -1,5 +1,3 @@
-`default_nettype none
-
 module main_decoder
     import rv32i_pkg::*;
     (
@@ -135,5 +133,3 @@ module main_decoder
     end
 
 endmodule
-
-`default_nettype wire

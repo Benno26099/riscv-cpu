@@ -1,5 +1,3 @@
-`default_nettype none
-
 module imm_gen
     import rv32i_pkg::*;
     (
@@ -25,7 +23,3 @@ module imm_gen
         endcase
     end
 endmodule
-
-
-
-`default_nettype wire

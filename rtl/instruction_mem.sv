@@ -1,5 +1,3 @@
-`default_nettype none
-
 module instruction_mem
     #(
         parameter  int    IMEM_BYTES = 16384,
@@ -30,5 +28,3 @@ module instruction_mem
     assign inst = mem[word_addr];
 
 endmodule
-
-`default_nettype wire

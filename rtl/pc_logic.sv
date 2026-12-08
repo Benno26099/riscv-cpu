@@ -1,5 +1,3 @@
-`default_nettype none
-
 module pc_logic
     #(
         parameter logic [31:0] IMEM_BASE = 32'h0
@@ -55,5 +53,3 @@ module pc_logic
         end
     end
 endmodule
-
-`default_nettype wire

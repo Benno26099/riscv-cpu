@@ -1,5 +1,3 @@
-`default_nettype none
-
 module branch_comp
     import rv32i_pkg::*;
     (
@@ -31,5 +29,3 @@ module branch_comp
     end
 
 endmodule
-
-`default_nettype wire

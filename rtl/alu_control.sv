@@ -1,5 +1,3 @@
-`default_nettype none
-
 module alu_control
     import rv32i_pkg::*;
     (
@@ -20,5 +18,3 @@ module alu_control
     end
 
 endmodule
-
-`default_nettype wire
