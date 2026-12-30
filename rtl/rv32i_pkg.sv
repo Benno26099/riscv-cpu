@@ -44,6 +44,61 @@ package rv32i_pkg;
         WB_PC4      = 2'b10
     } wb_sel_t;
 
+    typedef struct packed {
+        logic [31:0] pc;
+        logic [31:0] pc_plus4;
+    } if_id_t;
+
+    typedef struct packed {
+        logic [31:0] pc;
+        logic [31:0] pc_plus4;
+
+        logic [31:0] rs1_data;
+        logic [31:0] rs2_data;
+        logic [31:0] imm;
+        logic [31:0] branch_target;
+        logic [4:0] rd;
+
+        logic [2:0] funct3;
+        alu_op_t alu_op;
+        sel_a_t sel_a;
+        sel_b_t sel_b;
+        wb_sel_t wb_sel;
+
+        logic branch;
+        logic jalr;
+        logic mem_we;
+        logic reg_we;
+        logic halt;
+        logic illegal;
+    } id_ex_t;
+
+    typedef struct packed {
+        logic [31:0] pc_plus4;
+        logic [31:0] alu_res;
+        logic [4:0] rd;
+
+        logic [2:0] funct3;
+        wb_sel_t wb_sel;
+
+        logic reg_we;
+        logic halt;
+        logic illegal;
+    } ex_mem_t;
+
+    typedef struct packed {
+        logic [31:0] pc_plus4;
+        logic [31:0] alu_res;
+        logic [31:0] ld_extend;
+        logic [4:0] rd;
+
+        wb_sel_t wb_sel;
+
+        logic reg_we;
+        logic halt;
+        logic illegal;
+    } mem_wb_t;
+
     // Shared encoding constants: each importing module uses only a subset,
     // so Verilator's per-module UNUSEDPARAM warning is expected here.
     /* verilator lint_off UNUSEDPARAM */
@@ -84,6 +139,8 @@ package rv32i_pkg;
         F3_SB   = 3'b000,
         F3_SH   = 3'b001,
         F3_SW   = 3'b010;
+
+    localparam logic [31:0] NOP = 32'h0000_0013;
 
     /* verilator lint_on UNUSEDPARAM */
 
